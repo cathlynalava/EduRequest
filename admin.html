@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | EduRequest</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Floating Add Request Button */
+    #addRequestBtn {
+      position: fixed;
+      bottom: 90px;
+      right: 25px;
+      background: #0dd359;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      z-index: 1000;
+    }
+    #addRequestBtn:hover {
+      background: #3ed817;
+    }
+
+    /* Modal Form */
+    #addRequestModal {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px;
+      max-width: 90%;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      z-index: 1001;
+    }
+
+    #addRequestModal h3 {
+      margin-top: 0;
+      color: #007b3e;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+    }
+
+    #addRequestModal form input,
+    #addRequestModal form select,
+    #addRequestModal form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    #addRequestModal form button {
+      width: 100%;
+      margin-top: 15px;
+      background-color: #007b3e;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #addRequestModal form button:hover {
+      background-color: #005f2f;
+    }
+
+    /* Close Modal */
+    .closeModal {
+      background: #dc3545;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .closeModal:hover {
+      background: #a71d2a;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="header-left">
+      <img src="logo.png" alt="Logo" class="header-image" />
+      <div class="greeting-top">
+        <h3>Welcome, Admin!</h3>
+        <p>Manage student requests and monitor schedules.</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <h3>EduRequest Admin</h3>
+      <div class="hidden-menu">
+        <button>⋮</button>
+        <div class="hidden-links">
+          <a href="index.html">Go to Home</a>
+          <a href="contact.html">Contact</a>
+          <a href="login.html">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="admin.html" class="active">Dashboard</a></li>
+      <li><a href="sched.html">Schedules</a></li>
+      <li><a href="payment.html">Payments</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="admin-dashboard card">
+    <h2>📋 Student Document Requests</h2>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Document</th>
+            <th>Purpose</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Juan Dela Cruz</td>
+            <td>juan@ptc.edu.ph</td>
+            <td>Transcript of Records</td>
+            <td>Scholarship Application</td>
+            <td>Pending</td>
+            <td>
+              <button class="btn-approve">Approve</button>
+              <button class="btn-reject">Reject</button>
+              <button class="btn-update">Update</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Maria Santos</td>
+            <td>maria@ptc.edu.ph</td>
+            <td>Certificate of Enrollment</td>
+            <td>Visa Requirement</td>
+            <td>Pending</td>
+            <td>
+              <button class="btn-approve">Approve</button>
+              <button class="btn-reject">Reject</button>
+              <button class="btn-update">Update</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Floating Add Request Button -->
+<div id="addRequestBtn" onclick="openModal()">＋ Add Request</div>
+
+<!-- Modal Form -->
+<div id="addRequestModal">
+  <h3>New Document Request</h3>
+  <form id="newRequestForm">
+    <input type="text" name="studentName" placeholder="Student Name" required />
+    <input type="email" name="email" placeholder="Student Email" required />
+    <select name="documentType" required>
+      <option value="">-- Select Document --</option>
+      <option value="TOR">Transcript of Records</option>
+      <option value="COE">Certificate of Enrollment</option>
+      <option value="Good Moral">Good Moral Certificate</option>
+      <option value="Others">Others</option>
+    </select>
+    <textarea name="purpose" placeholder="Purpose" rows="3" required></textarea>
+    <button type="submit">Add Request</button>
+    <button type="button" class="closeModal" onclick="closeModal()">Cancel</button>
+  </form>
+</div>
+
+<button id="logoutBtn">Logout</button>
+
+<footer>
+  <p>&copy; 2025 Pateros Technological College | EduRequest System</p>
+</footer>
+
+<script>
+  const modal = document.getElementById("addRequestModal");
+
+  function openModal() {
+    modal.style.display = "block";
+  }
+
+  function closeModal() {
+    modal.style.display = "none";
+  }
+
+  // Optional: handle form submit (just alert for now)
+  document.getElementById("newRequestForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("New request added!");
+    modal.style.display = "none";
+    this.reset();
+  });
+
+  document.querySelectorAll('.btn-approve').forEach((btn, index) => {
+  btn.addEventListener('click', () => {
+    let requests = JSON.parse(localStorage.getItem('requests')) || {};
+    const keys = Object.keys(requests);
+    requests[keys[index]].status = 'Approved';
+    requests[keys[index]].pickup = 'Nov 25, 2025';
+    localStorage.setItem('requests', JSON.stringify(requests));
+    alert('Request approved!');
+  });
+});
+
+</script>
+
+</body>
+</html>

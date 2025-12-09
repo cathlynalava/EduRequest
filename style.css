@@ -1,0 +1,481 @@
+body {
+  font-family: 'Open Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(120deg, #e8fff2, #ffffff);
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #007b3e;
+  color: white;
+  padding: 15px 50px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-container h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+.header-image {
+  width: 70px;
+  height: auto;
+}
+
+/* Make the logo + greeting side by side */
+.header-left {
+  display: flex;
+  align-items: flex-start; /* ✅ aligns greeting to the top beside logo */
+  gap: 15px;
+  margin-top: 10px; /* optional, adjust if too close to top */
+}
+
+/* Adjust logo size */
+.header-image {
+  width: 70px;
+  height: auto;
+}
+
+/* Greeting text beside logo */
+.greeting-inline {
+  display: flex;
+  flex-direction: column; /* ✅ stacked text vertically */
+  justify-content: flex-start;
+  font-family: 'Poppins', sans-serif;
+  color: #004d00; /* PTC green */
+  margin-top: 0; /* ensure no extra spacing */
+}
+
+/* Style of main greeting */
+.greeting-inline h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Style of subtext */
+.greeting-inline span {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 3px;
+}
+
+/* Navigation */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #fffd90;
+}
+
+/* Card (Form Container) */
+.card {
+  background: white;
+  width: 80%;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+  font-family: 'Poppins', sans-serif;
+  color: #007b3e;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Form Elements */
+form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Open Sans', sans-serif;
+}
+
+form textarea {
+  resize: none;
+}
+
+/* Button */
+button {
+  background-color: #007b3e;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 20px;
+  width: 100%;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #005f2f;
+}
+
+/* Back Button */
+.back-btn {
+  color: white;
+  background-color: #007f3f;
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.back-btn:hover {
+  background-color: #005c2a;
+}
+
+/* Footer */
+footer {
+  background-color: #004e26;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  font-size: 0.9rem;
+}
+
+/* Login + Admin (kept for other pages, don’t remove) */
+.login-container {
+  width: 400px;
+  background: #fff;
+  margin: 100px auto;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.login-container h2 {
+  color: #007b3e;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 20px;
+}
+
+.login-container input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.login-container button {
+  width: 95%;
+  margin-top: 15px;
+}
+
+/* Admin Dashboard */
+.admin-dashboard {
+  width: 90%;
+  margin: 40px auto;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+table, th, td {
+  border: 1px solid #ddd;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background-color: #007b3e;
+  color: white;
+}
+
+td button {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.btn-approve {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-reject {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-update {
+  background-color: #ffc107;
+  color: black;
+}
+
+/* Hidden Admin Access (three dots menu) */
+.hidden-menu {
+  position: relative;
+  display: inline-block;
+  margin-left: 20px;
+}
+
+.hidden-menu button {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.hidden-links {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  min-width: 150px;
+}
+
+.hidden-links a {
+  color: #007b3e;
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+}
+
+.hidden-links a:hover {
+  background: #f0f0f0;
+}
+
+.hidden-menu:hover .hidden-links {
+  display: block;
+}
+
+/* FAQ Toggle */
+.faq-item p {
+  display: none;
+}
+.faq-item.active p {
+  display: block;
+}
+ /* Floating Help Button */
+.float-btn {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  background: #007b3e;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  z-index: 1000;
+}
+.float-btn:hover {
+  background: #005f2f;
+}
+
+/* Sliding Side Panel */
+.side-panel {
+  position: fixed;
+  bottom: 0;
+  left: -320px;
+  width: 300px;
+  height: 100%;
+  background: white;
+  box-shadow: 3px 0 10px rgba(0,0,0,0.2);
+  padding: 20px;
+  transition: 0.4s;
+  z-index: 999;
+  overflow-y: auto;
+}
+
+.side-panel.open {
+  left: 0;
+}
+
+.side-panel h3 {
+  margin-top: 0;
+  color: #007b3e;
+  font-family: 'Poppins', sans-serif;
+}
+
+.close-btn {
+  background: #007b3e;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.close-btn:hover {
+  background: #005f2f;
+}
+
+
+#faqPanel {
+  position: fixed;
+  bottom: 80px;
+  left: 20px;
+  width: 260px;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 14px rgba(0,0,0,0.3);
+  display: none;
+  z-index: 999;
+}
+
+#floatingFaq {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  background: #44d420;
+  color: #fff;
+  padding: 6px 10px; 
+  border-radius: 6px; 
+  cursor: pointer;
+  font-weight: 600;
+  z-index: 9999;
+  transition: 0.2s ease;
+  width: fit-content; 
+}
+
+
+#faqPanel {
+  position: fixed;
+  bottom: 80px;
+  left: 20px;
+  width: 260px;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.4);
+  display: none;
+  z-index: 9999;
+}
+
+/* Floating FAQ Button */
+#floatingFaq {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #44d420;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  z-index: 9999;
+  transition: 0.2s ease;
+}
+
+#floatingFaq:hover {
+  background: #47d81b;
+}
+
+/* FAQ Panel */
+#faqPanel {
+  position: fixed;
+  bottom: 80px;
+  right: 25px;
+  width: 330px;
+  height: 420px;
+  background: #ffffff;
+  border-radius: 12px; /* smooth corners */
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+  padding: 12px;
+  display: none;
+  overflow-y: auto; /* scrollable */
+  z-index: 9999;
+}
+
+/* Make scrolling smooth & hidden scrollbar */
+#faqPanel::-webkit-scrollbar {
+  width: 6px;
+}
+
+#faqPanel::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+
+#faqPanel::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+#faqPanel h2, 
+#faqPanel h3 {
+  margin-top: 0;
+}
+
+#faqPanel button {
+  background: #0dd359;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#faqPanel button:hover {
+  background: #3ed817;
+}

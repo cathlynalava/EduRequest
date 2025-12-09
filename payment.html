@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment | EduRequest System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <h1>Document Payment</h1>
+      <img src="logo.png" alt="Logo" class="header-image" />
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="payment.html" class="active">Payment</a></li>
+        <a href="index.html" class="back-btn">← Back to Home</a>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>💳 Pay for Your Document Request</h2>
+
+      <form id="paymentForm">
+        <label for="docSelected">Document Type:</label>
+        <select id="docSelected" required>
+          <option value="TOR">Transcript of Records - ₱150</option>
+          <option value="Good Moral">Good Moral Certificate - ₱50</option>
+          <option value="COE">Certificate of Enrollment - ₱50</option>
+        </select>
+
+        <label for="method">Payment Method:</label>
+        <select id="method" required>
+          <option value="">-- Choose Payment Method --</option>
+          <option value="gcash">GCash</option>
+          <option value="paymaya">PayMaya</option>
+          <option value="walkin">Walk-in Payment</option>
+        </select>
+
+        <div id="qrSection" style="display:none; margin-top:20px; text-align:center;">
+          <h3>Scan to Pay</h3>
+          <img src="qr.png" alt="QR Code" style="width:180px; margin-top:10px;">
+          <p class="small">Send payment and upload your receipt below.</p>
+        </div>
+
+        <div id="receiptUpload" style="display:none;">
+          <label for="receipt">Upload Proof of Payment:</label>
+          <input type="file" id="receipt" accept="image/*" />
+        </div>
+
+        <button type="submit">Confirm Payment</button>
+      </form>
+
+      <p id="paymentMessage" class="small"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Pateros Technological College | EduRequest System</p>
+  </footer>
+
+  <script>
+    const methodSelect = document.getElementById("method");
+    const qrSection = document.getElementById("qrSection");
+    const receiptUpload = document.getElementById("receiptUpload");
+
+    methodSelect.addEventListener("change", function () {
+      if (this.value === "gcash" || this.value === "paymaya") {
+        qrSection.style.display = "block";
+        receiptUpload.style.display = "block";
+      } else {
+        qrSection.style.display = "none";
+        receiptUpload.style.display = "none";
+      }
+    });
+
+    document.getElementById("paymentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("paymentMessage").textContent =
+        "Payment Successfully Submitted ✔️";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduRequest Tracking</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #f0f5f5;
+      padding: 20px;
+    }
+
+    h2 { color: #007b3e; text-align:center; }
+
+    .tracking-card {
+      max-width: 500px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #007b3e;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #005f2f;
+    }
+
+    .receipt {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+
+    .receipt p { margin: 5px 0; }
+  </style>
+</head>
+<body>
+
+<h2>Track Your Document Request</h2>
+
+<div class="tracking-card">
+  <label for="qrInput">Scan QR / Enter Request ID:</label>
+  <input type="text" id="qrInput" placeholder="Ex: RQ12345">
+  <button id="trackBtn">Track Request</button>
+
+  <div id="receipt" class="receipt" style="display:none;">
+    <h3>Request Receipt</h3>
+    <p><strong>Name:</strong> <span id="name"></span></p>
+    <p><strong>Document:</strong> <span id="document"></span></p>
+    <p><strong>Status:</strong> <span id="status"></span></p>
+    <p><strong>Pick-up Date:</strong> <span id="pickup"></span></p>
+    <p><strong>Priority:</strong> <span id="priority"></span></p>
+  </div>
+</div>
+
+<script>
+  // Sample data - in real app, this comes from backend database
+  const requests = {
+    "RQ12345": {
+      name: "Juan Dela Cruz",
+      document: "Transcript of Records",
+      status: "Processing",
+      pickup: "TBD",
+      priority: "High"
+    },
+    "RQ54321": {
+      name: "Maria Santos",
+      document: "Certificate of Enrollment",
+      status: "Ready for Pick Up",
+      pickup: "Nov 25, 2025",
+      priority: "Normal"
+    }
+  };
+
+  document.getElementById('trackBtn').addEventListener('click', function() {
+    const qr = document.getElementById('qrInput').value.trim();
+    if(requests[qr]) {
+      const req = requests[qr];
+      document.getElementById('name').textContent = req.name;
+      document.getElementById('document').textContent = req.document;
+      document.getElementById('status').textContent = req.status;
+      document.getElementById('pickup').textContent = req.pickup;
+      document.getElementById('priority').textContent = req.priority;
+      document.getElementById('receipt').style.display = 'block';
+    } else {
+      alert('Request ID not found. Please check your QR code or ID.');
+      document.getElementById('receipt').style.display = 'none';
+    }
+  }); 
+
+  document.getElementById('trackBtn').addEventListener('click', function() {
+    const qr = document.getElementById('qrInput').value.trim();
+    let requests = JSON.parse(localStorage.getItem('requests')) || {};
+
+    if(requests[qr]) {
+      const req = requests[qr];
+      document.getElementById('name').textContent = req.name;
+      document.getElementById('document').textContent = req.document;
+      document.getElementById('status').textContent = req.status;
+      document.getElementById('pickup').textContent = req.pickup;
+      document.getElementById('priority').textContent = req.priority;
+      document.getElementById('receipt').style.display = 'block';
+    } else {
+      alert('Request ID not found. Please check your QR code or ID.');
+      document.getElementById('receipt').style.display = 'none';
+    }
+});
+
+</script>
+
+</body>
+</html>

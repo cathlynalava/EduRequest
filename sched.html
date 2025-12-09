@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pick-Up Schedule | EduRequest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="header-text">
+        <h1>EduRequest System</h1>
+        <p class="subtitle">Pick-Up Schedule</p>
+      </div>
+      <img src="logo.png" alt="Logo" class="header-image" />
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="sched.html" class="active">Schedules</a></li>
+        <a href="index.html" class="back-btn">← Back to Home</a>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card schedule-page">
+      <h2>🗓️ Pick-Up Schedule</h2>
+      <form id="scheduleForm">
+        <label for="date">Preferred Date:</label>
+        <input type="date" id="date" required />
+
+        <label for="time">Preferred Time:</label>
+        <select id="time" required>
+          <option value="">-- Choose time slot --</option>
+          <option value="8:00">8:00 AM</option>
+          <option value="10:00">10:00 AM</option>
+          <option value="13:00">1:00 PM</option>
+          <option value="15:00">3:00 PM</option>
+        </select>
+
+        <button type="submit">Confirm Schedule</button>
+        <a href="payment.html" class="back-btn" style="margin-top:15px; display:block; text-align:center;">
+  Proceed to Payment →
+      </form>
+      <div id="scheduleMessage" class="small"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Pateros Technological College | EduRequest System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

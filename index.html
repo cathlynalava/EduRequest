@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduRequest System</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Open+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      
+      <div class="header-left">
+        <img src="logo.png" alt="Logo" class="header-image" />
+        <div class="greeting-top">
+          <h3>Welcome, Student!</h3>
+          <p>Track your requests and view your schedule here.</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <h3>Online EduRequest</h3> 
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="login.html">Login/Register</a></li>
+        <li><a href="admin.html">Admin</a></li>
+        <li><a href="rq.html">Request Form</a></li>
+        <li><a href="sched.html">Schedules</a></li>
+        <li><a href="payment.html">Payment</a></li>
+         <li><a href="tracking.html">Tracking</a></li>
+      </ul>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Floating Need Help Button (KEEP THIS ONE ONLY) -->
+  <div id="floatingFaq" onclick="toggleFaq()">Need Help?</div>
+
+  <!-- Floating Panel (KEEP THIS ONE ONLY) -->
+  <div id="faqPanel">
+    <h2>Need Help?</h2>
+
+    <h3>Frequently Asked Questions</h3>
+
+    <p><strong>1. What is EduRequest?</strong><br>
+      EduRequest System is a digital platform that helps PTC students request
+      academic documents easily, schedule pickups, and track their request status.
+    </p>
+
+    <p><strong>2. What features does EduRequest offer?</strong><br>
+      • Online request submission<br>
+      • Pickup scheduling<br>
+      • QR code tracking<br>
+      • Admin dashboard for updates
+    </p>
+
+    <p><strong>3. How do I request a document?</strong><br>
+      After you login → Request Form → Choose schedule → Payment → Tracking.
+    </p>
+
+    <p><strong>4. How long is the processing time?</strong><br>
+      Usually 1–3 working days, depending on the document.
+    </p>
+
+    <p><strong>5. What if I made a mistake?</strong><br>
+      You can fix your details before final submission.
+    </p>
+
+    <hr style="margin: 10px 0;">
+
+    <h3>Contact Registrar</h3>
+    <p><strong>Email:</strong> registrar@ptc.edu.ph</p>
+    <p><strong>Phone:</strong> (02) 1234-5678</p>
+    <p><strong>Office:</strong> Registrar’s Office, Pateros Technological College</p>
+
+    <button onclick="toggleFaq()">Close</button>
+  </div>
+
+  <main>
+    <section class="intro card">
+      <h2>Welcome to the EduRequest System 🎓</h2>
+      <p>
+        The <strong>Online Document and Scheduling System</strong> of 
+        <em>Pateros Technological College</em> provides a faster and more convenient
+        way for students to request important school documents such as 
+        Transcript of Records (TOR), Certificate of Grades (COG), and 
+        Certificate of Enrollment (COE) and other certificates.
+      </p>
+
+<button id="requestNowBtn">Request Now</button>
+
+    </section>
+
+    <section class="card">
+      <h3>How the System Works</h3>
+      <ol>
+        <li><strong>Step 1:</strong> Log in with your institutional Gmail account.</li>
+        <li><strong>Step 2:</strong> Fill out the request form and upload requirements.</li>
+        <li><strong>Step 3:</strong> Choose a schedule for pick-up.</li>
+        <li><strong>Step 4:</strong> Track your request status.</li>
+        <li><strong>Step 5:</strong> Claim your document at the registrar’s office.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h3>System Features</h3>
+      <ul>
+        <li>📄 Paperless document requests</li>
+        <li>📅 Easy scheduling system</li>
+        <li>🔍 Real-time status tracking</li>
+        <li>💬 Email notifications</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Pateros Technological College | EduRequest System</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

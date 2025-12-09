@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Form | Online Document System</title>
+  <link rel="stylesheet" href="style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <h1>Document Request Form</h1>
+      <img src="logo.png" alt="Logo" class="header-image" />
+    </div>
+    <nav>
+      <ul>
+        <li><a href="rq.html" class="active">Request Form</a></li>
+        <li><a href="index.html" class="back-btn">← Back to Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="qrResult" style="text-align:center; margin-top:20px;"></div>
+<p style="text-align:center;">Scan this QR or enter the ID in Tracking page</p>
+
+<main>
+  <section class="card">
+    <h2>Submit Your Document Request</h2>
+    <form id="requestForm" action="#" method="post">
+      
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Institutional Email:</label>
+      <input type="email" id="email" name="email" placeholder="example@school.edu" required />
+
+      <label for="docType">Type of Document:</label>
+      <select id="docType" name="docType" required>
+        <option value="">--Select Document--</option>
+        <option value="Transcript of Records">Transcript of Records</option>
+        <option value="Good Moral Certificate">Good Moral Certificate</option>
+        <option value="Certificate of Enrollment">Certificate of Enrollment</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <!-- This textarea is hidden by default -->
+      <div id="othersContainer" style="display:none; margin-top:10px;">
+        <label for="otherDocs">Specify Other Document:</label>
+        <textarea id="otherDocs" name="others" rows="3" placeholder="State the document..."></textarea>
+      </div>
+
+      <label for="purpose">Purpose:</label>
+      <textarea id="purpose" name="purpose" rows="3" placeholder="State your purpose..." required></textarea>
+
+      <button type="submit">Submit Request</button>
+      <a href="sched.html" class="back-btn" style="margin-top:15px; display:block; text-align:center;">
+        Proceed to Schedule →
+      </a>
+    </form>
+  </section>
+</main>
+
+<script>
+  // Show/hide "Others" textarea based on select
+  const docTypeSelect = document.getElementById('docType');
+  const othersContainer = document.getElementById('othersContainer');
+
+  docTypeSelect.addEventListener('change', function() {
+    if(this.value === 'Others') {
+      othersContainer.style.display = 'block';
+      document.getElementById('otherDocs').required = true;
+    } else {
+      othersContainer.style.display = 'none';
+      document.getElementById('otherDocs').required = false;
+    }
+  });
+</script>
+
+  <footer>
+    <p>&copy; 2025 Pateros Technological College | EduRequest System</p>
+  </footer>
+</body>
+</html>
